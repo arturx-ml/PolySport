@@ -3,3 +3,5 @@
 /build/
 /composeApp/build/
 /shared/build/
+/.idea/
+/.kotlin
