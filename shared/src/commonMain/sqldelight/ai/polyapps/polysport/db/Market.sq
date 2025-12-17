@@ -1,0 +1,44 @@
+CREATE TABLE MarketEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    conditionId TEXT,
+    title TEXT NOT NULL,
+    description TEXT,
+    sport TEXT NOT NULL,
+    event TEXT,
+    yesProb INTEGER NOT NULL,
+    noProb INTEGER NOT NULL,
+    volume24h TEXT NOT NULL,
+    volumeNum REAL NOT NULL,
+    liquidity TEXT NOT NULL,
+    liquidityNum REAL NOT NULL,
+    resolveDate TEXT,
+    imageUrl TEXT,
+    isActive INTEGER NOT NULL DEFAULT 1,
+    isClosed INTEGER NOT NULL DEFAULT 0,
+    lastUpdated INTEGER NOT NULL
+);
+
+getAllMarkets:
+SELECT * FROM MarketEntity WHERE isActive = 1 AND isClosed = 0 ORDER BY volumeNum DESC;
+
+getMarketById:
+SELECT * FROM MarketEntity WHERE id = ?;
+
+getMarketsBySport:
+SELECT * FROM MarketEntity WHERE sport = ? AND isActive = 1 AND isClosed = 0 ORDER BY volumeNum DESC;
+
+searchMarkets:
+SELECT * FROM MarketEntity WHERE (title LIKE '%' || ? || '%' OR sport LIKE '%' || ? || '%') AND isActive = 1 AND isClosed = 0 ORDER BY volumeNum DESC;
+
+getTopMovers:
+SELECT * FROM MarketEntity WHERE isActive = 1 AND isClosed = 0 ORDER BY volumeNum DESC LIMIT ?;
+
+insertMarket:
+INSERT OR REPLACE INTO MarketEntity (id, conditionId, title, description, sport, event, yesProb, noProb, volume24h, volumeNum, liquidity, liquidityNum, resolveDate, imageUrl, isActive, isClosed, lastUpdated)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteAllMarkets:
+DELETE FROM MarketEntity;
+
+deleteOldMarkets:
+DELETE FROM MarketEntity WHERE lastUpdated < ?;
