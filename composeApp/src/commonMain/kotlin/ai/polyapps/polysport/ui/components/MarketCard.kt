@@ -8,13 +8,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ai.polyapps.polysport.data.model.Market
+import ai.polyapps.polysport.domain.model.Market
+import kotlin.random.Random
 import ai.polyapps.polysport.ui.theme.*
 
 @Composable
@@ -23,6 +25,13 @@ fun MarketCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Generate mock sparkline based on market id hash
+    val sparkline = remember(market.id) {
+        val seed = market.id.hashCode()
+        val random = Random(seed)
+        List(10) { random.nextFloat() * 0.3f + 0.35f }
+    }
+    
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -130,7 +139,7 @@ fun MarketCard(
                 
                 // Sparkline
                 MiniSparkline(
-                    data = market.sparkline,
+                    data = sparkline,
                     modifier = Modifier
                         .width(80.dp)
                         .height(32.dp)

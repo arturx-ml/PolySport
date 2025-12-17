@@ -21,7 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ai.polyapps.polysport.data.mockMarkets
+import ai.polyapps.polysport.domain.model.Market
+import ai.polyapps.polysport.presentation.MarketsUiState
 import ai.polyapps.polysport.ui.components.MarketCard
 import ai.polyapps.polysport.ui.theme.*
 
@@ -29,9 +30,10 @@ import ai.polyapps.polysport.ui.theme.*
 fun EntryScreen(
     onEnterDashboard: () -> Unit,
     onMarketClick: (String) -> Unit,
+    uiState: MarketsUiState = MarketsUiState(),
     modifier: Modifier = Modifier
 ) {
-    val topMarkets = mockMarkets.take(3)
+    val topMarkets = uiState.markets.take(3)
     
     Column(
         modifier = modifier
